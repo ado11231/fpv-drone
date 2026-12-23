@@ -68,23 +68,25 @@ flowchart LR
 
 ## Board Pins
 
-* **Not confirmed yet.** These are the wires inside the board that connect each part to the main chip. They come from Betaflight's closest board file ([BETAFPVG473_V3](https://github.com/betaflight/config/blob/master/configs/BEFH/BETAFPVG473_V3/config.h)). Shops name the board `BETAFPVG473_V2`.
-* The real pins come from my board's original settings, saved to `docs/stock-config.txt` before I load any of my own firmware. This table gets corrected from it.
+* These are the wires inside the board that connect each part to the main chip.
+* Read from my own board on 2026-12-23, before any changes. Short version: [stock-config.txt](stock-config.txt). Every setting: [stock-config-full.txt](stock-config-full.txt).
+* The board calls itself `BETAFPVG473_V2` and shipped with Betaflight 2026.6.0-alpha.
 
 | What | Connection | Notes |
 | --- | --- | --- |
-| Motion sensor | SPI1: PA5, PA6, PA7, select pin PC14 | Different batches use different sensor chips. The firmware checks which one it is at startup |
-| Sensor rotation | Board is turned 45 degrees in the frame | The firmware corrects for the turn |
-| Motors 1 to 4 | PB0, PB1, PB6, PB9 | Speed commands (DShot) |
-| Receiver | UART3: PB10, PB11 | Shops list UART3 for the receiver |
-| Video transmitter control | UART2 | Channel and power |
-| Video text chip (AT7456E) | SPI2: PB12 to PB15 | Draws the OSD |
-| Log memory (16 MB) | SPI3: PB3 to PB5, select pin PC13 | Flight logs. Betaflight calls this the blackbox |
-| Battery voltage | PA4 | To be checked against my multimeter |
-| Battery current | PA0 | How much current the drone is drawing |
-| Video transmitter power switch | PA13 | If the board has it, it can turn the transmitter fully off |
-| LEDs, beeper | PC6, PC4, PA8 | |
-| Spare connections | UART1, UART4 | Free for later add-ons |
+| Motion sensor (BMI270) | SPI1: PA5, PA6, PA7, select pin PC14, data ready pin PC15 | Data ready tells the chip a new reading is waiting |
+| Sensor rotation | Turned -135 degrees | The firmware corrects for the turn |
+| Motors 1 to 4 | PB0, PB1, PC6, PA4 | Speed commands (DShot300). The motor drivers also report motor speed back |
+| Receiver | UART3: PB10, PB11 | Stick positions (CRSF) |
+| Video transmitter control | UART2: PA2, PA3 | Channel and power |
+| Video text chip (MAX7456 type) | SPI2: PB13, PB14, PB15, select pin PB12 | Draws the OSD |
+| Log memory (16 MB) | SPI3: PB3, PB4, PB5, select pin PC13 | Flight logs. Betaflight calls this the blackbox |
+| Battery voltage | PA0 | To be checked against my multimeter |
+| Battery current | PA1 | How much current the drone is drawing |
+| LEDs | PB6, PC4 | |
+| LED strip | PB2 | Not used |
+| Beeper | PA8 | Not used |
+| Spare connections | UART1: PA9, PA10. UART4: PC10, PC11 | Free for later add-ons |
 
 ## Motor Layout
 
@@ -99,5 +101,5 @@ flowchart LR
 ```
 
 * CW is clockwise, CCW is counterclockwise. FC is the flight controller.
-* Motor numbers follow Betaflight. The drawing shows "props in", where the front props spin in toward the camera. Many whoops fly "props out", with every direction reversed. I keep whatever the original settings use.
+* Motor numbers follow Betaflight. The drawing shows "props in", where the front props spin in toward the camera. Many whoops fly "props out", with every direction reversed. My board is set to props in, and I keep that.
 * Which plug drives which corner, and which way each motor spins, is checked and set in software. Nothing gets re-soldered.
