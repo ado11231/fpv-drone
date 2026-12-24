@@ -2,16 +2,29 @@
 
 A 75 mm FPV drone running my own flight firmware, written from scratch in Rust. The goal is 40 to 50 mph.
 
+<p align="center">
+  <img src="docs/photos/front.jpg" alt="Front of the drone" width="42%">
+  <img src="docs/photos/underside.jpg" alt="Underside of the drone" width="42%">
+</p>
+
 ## Setup
 
-* No firmware yet. The build and flash commands get added here with the first working version.
+Install [Rust](https://rustup.rs).
 
-1. Install [Rust](https://rustup.rs).
-2. Add support for the drone's chip (STM32G473):
+Add support for the drone's chip (STM32G473):
 
 ```sh
 rustup target add thumbv7em-none-eabihf
 ```
+
+Build the firmware:
+
+```sh
+cd firmware/fc-firmware
+cargo build --release
+```
+
+The firmware only blinks an LED so far. It builds, but has not run on the drone yet.
 
 ## Documentation
 
